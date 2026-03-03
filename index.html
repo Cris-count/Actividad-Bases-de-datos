@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrera de caballos con cartas</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>🏇 Carrera de caballos con cartas</h1>
+      <p class="subtitle">Baraja española. 7 cartas boca abajo en la pista: al llegar todos a una fila se destapa y ese palo retrocede.</p>
+      <div class="horse-count" aria-label="Número de caballos en la carrera">
+        <span class="horse-count-label">Caballos en carrera:</span>
+        <div class="horse-count-btns" role="group">
+          <button type="button" class="horse-count-btn" data-horses="2" aria-pressed="false">2</button>
+          <button type="button" class="horse-count-btn" data-horses="3" aria-pressed="false">3</button>
+          <button type="button" class="horse-count-btn active" data-horses="4" aria-pressed="true">4</button>
+        </div>
+      </div>
+      <div class="controls">
+        <span id="cards-left">Cartas en mazo: 33</span>
+        <button type="button" id="btn-draw" class="btn btn-draw">Sacar carta</button>
+        <button type="button" id="btn-restart" class="btn btn-restart">Nueva carrera</button>
+        <button type="button" id="btn-rules" class="btn btn-rules">Reglamento</button>
+      </div>
+    </header>
+
+    <!-- Modal del reglamento -->
+    <div id="rules-modal" class="modal" role="dialog" aria-labelledby="rules-title" aria-hidden="true">
+      <div class="modal-backdrop" id="rules-backdrop"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="rules-title">Reglamento del juego</h2>
+          <button type="button" class="modal-close" id="rules-close" aria-label="Cerrar">×</button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Objetivo:</strong> Que tu caballo (palo) sea el primero en completar las 7 casillas. Se usa <strong>baraja española</strong> (40 cartas).</p>
+          <ul>
+            <li><strong>Palos (caballos):</strong> Oros 🪙, Copas 🏆, Espadas ⚔, Bastos 🪵. Puedes elegir que corran 2, 3 o 4.</li>
+            <li><strong>7 cartas boca abajo:</strong> Al inicio se colocan 7 cartas al azar en la pista (una por fila).</li>
+            <li><strong>Sacar carta:</strong> Se voltea una carta del mazo. El caballo del mismo palo avanza 1 casilla.</li>
+            <li><strong>Destapar fila:</strong> Cuando <em>todos</em> los caballos llegan a una misma fila, se destapa la carta de esa fila. El caballo del <em>palo que salga</em> <strong>retrocede 1 casilla</strong>.</li>
+            <li><strong>Meta:</strong> El primero en llegar a la casilla 7 gana.</li>
+            <li><strong>Nueva carrera:</strong> Reinicia mazo, 7 cartas y posiciones.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <section class="last-card" aria-live="polite">
+      <p class="last-card-label">Última carta:</p>
+      <div id="last-card" class="card-slot">
+        <span class="card-placeholder">—</span>
+      </div>
+    </section>
+
+    <main class="track-container" aria-label="Tablero de carrera por secciones">
+      <p class="board-caption">Cartas de fila (se destapan cuando todos llegan a la fila):</p>
+      <div id="board" class="board">
+        <!-- Rejilla: fila de cartas + fila de etiquetas + una fila por caballo. Todo generado por JS -->
+      </div>
+    </main>
+
+    <div id="message" class="message" aria-live="assertive"></div>
+
+    <footer class="footer">
+      <p>Actividad Bases de Datos · Modelo de datos, estructuras, operadores y restricciones</p>
+    </footer>
+
+    <!-- Modal de victoria (trofeo) -->
+    <div id="win-modal" class="modal win-modal" role="dialog" aria-labelledby="win-title" aria-hidden="true">
+      <div class="modal-backdrop win-modal-backdrop" id="win-backdrop"></div>
+      <div class="modal-content win-modal-content">
+        <div class="win-trophy" aria-hidden="true">🏆</div>
+        <h2 id="win-title" class="win-title">¡Ganador!</h2>
+        <p id="win-horse" class="win-horse"></p>
+        <button type="button" class="btn btn-draw win-modal-btn" id="win-close">Nueva carrera</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/game.js"></script>
+</body>
+</html>
